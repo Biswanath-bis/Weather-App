@@ -1,29 +1,35 @@
-import InfoBox from "./InfoBox";
-import SearchBox from "./SearchBox";
+import Weather from "./Weather";
+import Cards from "./Card";
+import Error from "./Error";
 import { useState } from "react";
+import "./WeatherApp.css";
 export default function WeatherApp(){
-    let [weatherInfo,setWeatherInfo]=useState({
-        city:"Delhi",
-        feelsLike:24.84,
-        temp:25.05,
-        tempMin:25.05,
-        tempMax:25.05,
-        humidity:47,
-        weather:"haze",
-
+    let [Info, setInfo] = useState({
+        Name: "Bhubaneswar",
+        Feels_like : "297.15",
+        Weather : "Good",
+        Humidity: "96",
+        Presure: "1001",
+        Max_Temp : "306.26",
+        Min_Temp: "294.05",
     });
-
-    let updateWeather = (newinfo)=>{
-       setWeatherInfo(newinfo)
+    let updateInfo = (update) =>{
+        setInfo(update);
     }
-    
-
-    return (
-        <div>
-            <h2>WetherApp</h2>
-            <SearchBox updateWeather={updateWeather} />
-            <InfoBox info={weatherInfo}/>
-            
+    return <div className={
+        (Info.Weather=="Clouds")? "Clouds WeatherBox":
+        (Info.Weather=="Rain")? "Rain WeatherBox":
+        (Info.Weather=="Haze")? "Haze WeatherBox":
+        (Info.Weather=="Thunderstorm")? "Thunderstorm WeatherBox":
+        (Info.Weather=="Mist")? "Mist WeatherBox":
+        (Info.Weather=="Snow")? "Snow WeatherBox":
+        (Info.Weather=="Clear")? "Clear WeatherBox":"Default WeatherBox"
+    }>
+        <div className="WeatherApp">
+            <Weather updateInfo={updateInfo}/>
+            {(typeof(Info.Name) != "undefined")?
+            <Cards info={Info} />:<Error/>
+            }
         </div>
-    );
+    </div>
 }
